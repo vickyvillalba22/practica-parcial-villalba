@@ -1,20 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
+
 export default function Card({movie}) {
+
   return (
-       <div
-        key={movie.id}
-        className='col_3 flex flex-col justify-center items-center gap-3 bg-white p-4 rounded-lg text-black'
-      >
-        <Image
-          src={`https://image.tmdb.org/t/p/original/`}
-          width={500}
-          height={200}
-          alt={''}
-          className='rounded-lg'
-        />
-        <h2>titulo</h2>
-        <Link href={``}>Ver detalle</Link>
-      </div>
+
+    <Link href={`/detail/${movie.id}`} className='border rounded-lg p-2 bg-white text-black w-[15%] flex flex-col gap-1'>
+      
+      <Image src={`https://image.tmdb.org/t/p/original/${movie.poster_path}`} width={100} height={100} alt={movie.title} className='rounded-lg w-full'/>
+
+      <h2 className='text-[20px]'>{movie.title}</h2>
+      <p className='text-gray-600 text-sm'>Rate: {movie.vote_average}</p>
+
+    </Link>
+
   )
 }
